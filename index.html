@@ -1,0 +1,796 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Little Wings Trip</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>
+/* Layout: compact blush hero + slim date tabs; big overlapping-circle date badge; glass timeline panel with hollow-dot rail and boarding-pass ticket; floating pill nav; wallpaper doodles stay behind everything */
+:root{
+  --paper:#FBF9F7; --glass:rgba(255,254,253,.74); --card:#FFFEFD; --ink:#5E2B35; --text:#4A3338;
+  --red:#CF4455; --pencil:#D9565F; --soft:#F8E4E5; --line:#EBCDD0; --rail:#C99BA2; --mute:#8F6B74;
+  --gold:#A9855B; --wine:#5E2B35; --cream:#FFFBF3; --hero-a:#F6D8DC; --hero-b:#FBEFEF;
+  --serif:'Noto Serif TC','Songti TC','PMingLiU',serif;
+  --hand:'Caveat','Noto Serif TC',cursive;
+  --num:'Cormorant Garamond','Noto Serif TC',serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--text);font-family:var(--serif);font-size:14px;line-height:1.5;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.shell{max-width:480px;margin:0 auto}
+.ic{flex:none;display:block}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;color:#DB5A65;opacity:.32}
+#root{position:relative;z-index:1}
+
+/* hero: blush band edged with a pencil stitch line, handwritten tagline, pencil squiggle, pencil-circled date */
+.hero{position:relative;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);margin-bottom:14px;background:linear-gradient(#F6D8DC,#FCF1F1);border-bottom:1.5px dashed var(--pencil)}
+.hero-in{position:relative;text-align:center;padding-bottom:12px}
+.gear{position:absolute;top:2px;right:max(16px,env(safe-area-inset-right,0px));width:38px;height:38px;border-radius:50%;border:1.5px dashed var(--pencil);background:var(--glass);display:grid;place-items:center;color:var(--red)}
+.tagline{font-family:var(--hand);font-size:19px;color:#C9525E;letter-spacing:.02em;margin:0 48px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1{font-weight:700;font-size:32px;line-height:1.2;color:var(--ink);letter-spacing:.06em;margin:2px 48px 0;overflow-wrap:anywhere}
+.sq{display:block;width:110px;height:10px;margin:2px auto 6px;color:var(--pencil)}
+.range{font-size:14px;color:var(--ink)}
+.hand{font-family:var(--hand);font-size:22px;font-weight:600;color:#B94A56;letter-spacing:.02em}
+.rob{display:inline-block;margin-top:6px;border:1.2px dashed var(--pencil);border-radius:999px;padding:0 12px;font-size:12px;color:var(--red)}
+.drow{display:flex;align-items:center;gap:10px;margin-top:8px;text-align:left}
+.dtabs{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;padding:8px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dtabs::-webkit-scrollbar{display:none}
+.dt{flex:none;position:relative;padding:3px 10px;font-family:var(--num);font-size:18px;font-weight:600;color:var(--mute)}
+.dt.on{color:var(--red)}
+.dt.on::before{content:"";position:absolute;inset:-2px -1px;border:1.8px solid var(--pencil);border-radius:52% 48% 55% 45% / 50% 55% 45% 50%;transform:rotate(-3deg);pointer-events:none}
+.tg{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);padding:4px 10px;border:1.5px dashed var(--pencil);border-radius:999px;background:var(--glass)}
+.sw{position:relative;width:30px;height:18px;border-radius:999px;border:1.5px solid var(--pencil)}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--pencil);transition:transform .2s}
+.sw.on{background:var(--pencil)}
+.sw.on::after{transform:translateX(12px);background:#fff}
+.ro .add,.ro .addmini,.ro .ghostbtn,.ro .mchip.add,.ro .addbar{display:none}
+@media (prefers-reduced-motion:reduce){.sw::after{transition:none}}
+
+/* page */
+.page{padding-top:20px;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+section+section{margin-top:22px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sec-h h2{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:.03em}
+.cnt{font-family:var(--hand);font-size:20px;color:#C9525E}
+.addmini{display:inline-flex;align-items:center;gap:5px;border:1.5px dashed var(--pencil);color:var(--pencil);border-radius:14px;padding:7px 14px;font-size:14px;background:rgba(255,255,255,.72)}
+.add{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;padding:12px;border:1.5px dashed var(--pencil);border-radius:16px;color:var(--pencil);font-size:15px;background:rgba(255,255,255,.72)}
+.addbar{display:flex;gap:8px;margin-top:12px}
+.addbar .add.s{flex:none;padding:12px 16px}
+.page>.add{width:100%;margin-top:12px}
+
+.empty{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:150px;padding:16px 0;text-align:center;color:var(--ink)}
+.empty .dd{position:absolute;color:var(--pencil);pointer-events:none}
+.empty .dd svg{width:100%;height:100%}
+.empty .d1{width:86px;height:86px;left:calc(50% - 54px);top:10px}
+.empty .d2{width:46px;height:46px;left:6%;top:10px;transform:rotate(-10deg)}
+.empty .d3{width:40px;height:40px;right:6%;top:22px;transform:rotate(14deg)}
+.empty .d4{width:30px;height:30px;left:12%;bottom:12px}
+.empty .d5{width:52px;height:52px;right:8%;bottom:6px;transform:rotate(-8deg)}
+.empty p,.empty .hand{position:relative}
+.empty p{font-size:17px;font-weight:600;letter-spacing:.04em}
+.empty .hand{font-size:21px;color:#C9525E;font-weight:500}
+
+/* day head */
+.dayhead{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.badge{position:relative;flex:none;width:112px;height:60px}
+.bc{position:absolute;top:0;width:60px;height:60px;border-radius:50%;border:1.5px solid var(--rail);background:var(--glass);display:grid;place-items:center;font-family:var(--num);font-weight:600;font-size:26px;color:var(--ink)}
+.bc1{left:0;padding-left:8px}
+.bc2{left:42px}
+.wk{position:absolute;left:6px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:9px;letter-spacing:.16em;color:var(--mute);z-index:2}
+.cntdot{position:absolute;right:-4px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--wine);color:#fff;font-family:var(--num);font-weight:700;font-size:13px;display:grid;place-items:center;z-index:2}
+.dsum{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.dsum .sm{font-size:13px;color:var(--mute)}
+.dsum .sm b{font-family:var(--num);font-size:16px;color:var(--ink)}
+.linkbtn{display:inline-flex;align-items:center;gap:5px;font-size:13px;border:1.2px solid var(--rail);border-radius:999px;padding:3px 12px;color:var(--ink);text-decoration:none;background:var(--glass)}
+
+/* timeline */
+.panel{background:var(--glass);border:1.5px solid var(--line);border-radius:20px;padding:12px 12px 4px;-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}
+.row{display:grid;grid-template-columns:58px 14px minmax(0,1fr);column-gap:8px;padding-bottom:12px;cursor:pointer}
+.t{font-family:var(--num);font-weight:600;font-size:16px;line-height:1.35;color:var(--ink);text-align:right;padding-top:1px}
+.t small{display:block;font-size:12px;color:var(--mute)}
+.t.g{font-family:var(--serif);font-weight:400;font-size:11px;line-height:1.35;color:var(--gold);padding-top:4px}
+.rail{position:relative;display:flex;justify-content:center}
+.rail::before{content:"";position:absolute;top:0;bottom:-12px;left:50%;border-left:1px solid var(--rail)}
+.row:first-child .rail::before{top:9px}
+.row:last-child .rail::before{display:none}
+.dot{position:relative;z-index:1;margin-top:5px;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper)}
+.c{min-width:0}
+.l1{display:flex;align-items:flex-start;gap:8px}
+.l1 h3{flex:1;min-width:0;font-size:16px;font-weight:700;color:var(--ink);line-height:1.4;overflow-wrap:anywhere}
+.tagp{flex:none;border:1.2px solid var(--ink);border-radius:999px;font-size:11px;line-height:1.5;padding:0 9px;color:var(--ink);margin-top:2px}
+.pin{flex:none;width:26px;height:26px;border-radius:50%;border:1.2px solid var(--rail);display:grid;place-items:center;color:var(--mute);background:var(--glass)}
+.sub{font-size:13px;color:var(--text);opacity:.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.ad{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.ph{display:block;width:100%;height:104px;object-fit:cover;border-radius:12px;margin-top:6px}
+.subs{margin:8px 0 0 2px;display:flex;flex-direction:column;gap:8px}
+.si{display:flex;gap:8px;align-items:flex-start}
+.si>div{flex:1;min-width:0}
+.si b{display:block;font-size:14px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.si small{display:block;font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.compact .det{display:none}
+.tychip{flex:none;font-size:11px;line-height:1.55;padding:0 9px;border-radius:999px;margin-top:2px;color:#fff}
+.fab.fab2{bottom:calc(82px + env(safe-area-inset-bottom,0px));right:calc(max(16px,env(safe-area-inset-right,0px)) + 58px);width:44px;height:44px;background:#fff;color:var(--wine);border:1.5px solid var(--rail);font-family:var(--serif);font-size:18px;box-shadow:0 6px 14px -6px rgba(94,43,53,.35)}
+.cv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cv-res{margin-top:14px;padding:12px 14px;border:1.5px dashed var(--pencil);border-radius:14px;font-size:13px;color:var(--mute)}
+
+/* boarding pass */
+.tk{margin-top:4px;filter:drop-shadow(0 2px 5px rgba(94,43,53,.22))}
+.tk-in{display:grid;grid-template-columns:76px minmax(0,1fr);background:var(--cream);border-radius:6px;overflow:hidden;-webkit-mask:radial-gradient(circle 6px at 76px 0,#0000 97%,#000),radial-gradient(circle 6px at 76px 100%,#0000 97%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 6px at 76px 0,#0000 97%,#000),radial-gradient(circle 6px at 76px 100%,#0000 97%,#000);mask-composite:intersect}
+.tk-l{background:var(--wine);color:#fff;padding:10px 8px;display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:11px;min-width:0}
+.tk-l b{display:flex;align-items:center;gap:4px;font-family:var(--num);font-weight:700;font-size:14px;letter-spacing:.06em;overflow-wrap:anywhere}
+.tk-l span{overflow-wrap:anywhere;opacity:.9}
+.tk-r{padding:10px 10px 9px;display:grid;grid-template-columns:minmax(0,auto) minmax(30px,1fr) minmax(0,auto);align-items:start;column-gap:6px;color:var(--ink)}
+.tm{font-family:var(--num);font-weight:600;font-size:21px;line-height:1.1;letter-spacing:.02em}
+.ap{font-size:11px;color:var(--mute);line-height:1.3;overflow-wrap:anywhere}
+.ap.r{text-align:right;justify-self:end}
+.mid{text-align:center;font-size:11px;color:var(--mute);padding-top:3px}
+.mid i{display:block;position:relative;margin-top:2px;border-top:1px solid var(--ink)}
+.mid i::after{content:"";position:absolute;right:0;top:-3.5px;width:6px;height:6px;border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:rotate(45deg)}
+.fmeta{margin-top:6px;font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 12px}
+.fmeta b{color:var(--ink);font-weight:600}
+
+/* list cards */
+.card{display:flex;background:var(--glass);border:1.5px solid var(--line);border-radius:18px;margin-bottom:10px;overflow:hidden;cursor:pointer}
+.card .ph{margin:0;border-radius:0;width:88px;height:auto;min-height:100%;flex:none}
+.card .body{padding:11px 13px 12px;min-width:0;flex:1}
+.card h3{font-size:16px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.dates{display:flex;align-items:center;gap:8px;margin-top:4px;font-family:var(--num);font-weight:600;font-size:18px;color:var(--ink)}
+.dates small{display:block;font-family:var(--serif);font-weight:400;font-size:11px;color:var(--mute);line-height:1.2}
+.dates i{flex:1;border-top:1px dotted var(--pencil);min-width:10px}
+.dates em{font-style:normal;font-family:var(--serif);font-weight:400;font-size:12px;color:var(--red);background:var(--soft);border-radius:999px;padding:0 9px}
+.addr{display:flex;align-items:flex-start;gap:5px;margin-top:5px;font-size:12px;color:var(--mute);text-decoration:underline dotted var(--pencil);text-underline-offset:3px}
+.addr .ic{margin-top:2px;color:var(--pencil)}
+.addr span{min-width:0;overflow-wrap:anywhere}
+.kv{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:6px;font-size:12px;color:var(--mute)}
+.kv b{color:var(--ink)}
+.note{margin-top:5px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.shop{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--glass);border:1.5px solid var(--line);border-radius:16px;margin-bottom:8px}
+.check{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--pencil);display:grid;place-items:center;color:#fff;background:var(--card)}
+.shop.done .check{background:var(--red);border-color:var(--red)}
+.shop-main{flex:1;min-width:0;text-align:left}
+.shop-main h3{font-size:15px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.shop.done h3{text-decoration:line-through;color:var(--mute)}
+.shop-main small{display:block;font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.shop .price{font-family:var(--num);font-weight:600;font-size:18px;color:var(--red);white-space:nowrap}
+.shop .ph{height:84px}
+.sumline{margin:-2px 0 10px;font-size:13px;color:var(--mute)}
+.sumline b{color:var(--ink)}
+.memo{display:block;width:100%;padding:11px 13px;margin-bottom:10px;background:var(--glass);border:1.5px solid var(--line);border-radius:16px;text-align:left}
+.memo h3{font-size:16px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.memo p{margin-top:3px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+
+/* budget + split */
+.bud{background:var(--glass);border:1.5px solid var(--line);border-radius:20px;padding:14px;margin-bottom:14px}
+.bud-top{display:flex;justify-content:space-between;gap:12px}
+.bud-top small{display:block;font-size:12px;color:var(--mute)}
+.bud-top strong{font-family:var(--num);font-weight:600;font-size:26px;line-height:1.15;color:var(--ink);overflow-wrap:anywhere}
+.bud-top .r{text-align:right}
+.bud-top .r strong{color:var(--red)}
+.meter{height:12px;border:1.5px solid var(--pencil);border-radius:999px;margin-top:12px;overflow:hidden;background:#fff}
+.meter i{display:block;height:100%;background:repeating-linear-gradient(135deg,var(--pencil) 0 3px,#F4B8BE 3px 7px);border-radius:999px}
+.mhint{margin-top:5px;font-size:12px;color:var(--mute)}
+.ghostbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;border:1.5px dashed var(--pencil);color:var(--pencil);border-radius:14px;padding:7px 14px;font-size:14px;background:transparent}
+.ghostbtn.sm{margin-top:0;padding:6px 12px;font-size:13px}
+.mem{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mchip{border:1.5px solid var(--rail);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--ink);background:var(--glass)}
+.mchip.add{border:1.5px dashed var(--pencil);color:var(--pencil)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:14px;border:1.5px solid var(--line);border-radius:999px;background:var(--glass)}
+.seg button{padding:8px 0;border-radius:999px;font-size:14px;color:var(--mute)}
+.seg button.on{background:#F6C9D3;color:var(--wine);font-weight:600}
+.cats{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.cat{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:13px}
+.cat .bar{height:9px;border-radius:999px;background:var(--soft);overflow:hidden}
+.cat .bar i{display:block;height:100%;border-radius:999px}
+.cat b{font-family:var(--num);font-weight:600;font-size:16px;color:var(--ink)}
+.gh{display:flex;justify-content:space-between;gap:8px;margin:14px 0 8px;font-size:13px;color:var(--mute)}
+.gh b{font-family:var(--num);font-weight:600;font-size:16px;color:var(--ink)}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;padding:10px 13px;margin-bottom:8px;background:var(--glass);border:1.5px solid var(--line);border-radius:14px;width:100%;text-align:left}
+.exp h3{font-size:15px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.exp small{font-size:12px;color:var(--mute)}
+.exp b{grid-row:1/3;grid-column:2;align-self:center;font-family:var(--num);font-weight:600;font-size:19px;color:var(--red);white-space:nowrap}
+.bal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 13px;margin-bottom:8px;background:var(--glass);border:1.5px solid var(--line);border-radius:14px}
+.bal h3{font-size:15px;font-weight:700;color:var(--ink)}
+.bal small{font-size:12px;color:var(--mute)}
+.bal b{grid-row:1/3;grid-column:2;align-self:center;font-family:var(--num);font-weight:700;font-size:20px;white-space:nowrap}
+.bal .pos{color:var(--wine)}
+.bal .neg{color:var(--red)}
+.pay{display:flex;align-items:center;gap:8px;padding:10px 13px;margin-bottom:8px;border:1.5px dashed var(--pencil);border-radius:14px;background:var(--glass);color:var(--ink)}
+.pay span{flex:1;min-width:0;overflow-wrap:anywhere}
+.pay b{font-family:var(--num);font-weight:700;font-size:19px;color:var(--red);white-space:nowrap}
+.okmsg{padding:12px;text-align:center;color:var(--mute)}
+
+/* nav + fab */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));pointer-events:none}
+.pillnav{pointer-events:auto;max-width:440px;margin:0 auto;display:flex;justify-content:space-between;gap:2px;padding:6px;background:rgba(255,251,243,.97);border:1.5px solid var(--line);border-radius:999px;box-shadow:0 8px 22px -8px rgba(94,43,53,.4)}
+.tab{height:44px;min-width:44px;padding:0 10px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--mute);font-size:13px;white-space:nowrap}
+.tab.on{background:#F6C9D3;color:var(--wine);font-weight:600;padding:0 14px}
+.fab{position:fixed;z-index:19;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(80px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-family:var(--num);font-weight:700;font-size:20px;box-shadow:0 8px 18px -6px rgba(94,43,53,.5)}
+
+/* sheet */
+.sheet-wrap{position:fixed;inset:0;z-index:60}
+.sheet-bd{position:absolute;inset:0;background:rgba(94,43,53,.38)}
+.sheet{position:absolute;left:0;right:0;margin:0 auto;bottom:0;width:100%;max-width:480px;max-height:90vh;max-height:90dvh;background:var(--paper);border-radius:26px 26px 0 0;display:flex;flex-direction:column;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:16px max(18px,env(safe-area-inset-left,0px)) 8px}
+.sheet-h h2{font-size:19px;font-weight:700;color:var(--ink)}
+.xbtn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--mute)}
+.sheet-b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px max(18px,env(safe-area-inset-right,0px)) 14px}
+.sheet-f{display:flex;gap:10px;padding:12px max(18px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px));border-top:1.5px dashed var(--line)}
+.btn{flex:1;border-radius:16px;padding:12px 16px;font-size:16px;font-weight:600;background:var(--red);color:#fff}
+.btn.del{flex:none;background:transparent;color:var(--red);border:1.5px solid var(--pencil);font-weight:400;font-size:14px;padding:12px 16px}
+.btn.del.armed{background:var(--red);color:#fff}
+.fld{display:block;margin-top:10px}
+.fld>span{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.fld input,.fld textarea{display:block;width:100%;min-height:44px;font:inherit;font-size:16px;color:var(--text);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 13px;-webkit-appearance:none;appearance:none}
+.fld textarea{resize:vertical;line-height:1.5}
+.fld input:focus,.fld textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--pencil);outline-offset:2px}
+.fld.bad input,.fld.bad textarea{border-color:var(--red);background:#FFF3F3}
+.fld .hint{font-size:11px;color:var(--mute);margin-top:4px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-size:14px;color:var(--mute)}
+.pill.on{background:var(--red);border-color:var(--red);color:#fff}
+.photo .pv img{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:14px;margin-bottom:10px}
+.photo .prow{display:flex;gap:10px}
+.photo label{cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:80;background:var(--ink);color:#fff;border-radius:999px;padding:9px 18px;font-size:14px;max-width:calc(100% - 32px);text-align:center}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<pattern id="plaid" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 .5H7M.5 0V7" stroke="#D9565F" stroke-width=".7" fill="none"/></pattern>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r=".8" fill="#D9565F"/></pattern>
+<symbol id="d-star" viewBox="0 0 100 100"><path d="M50 12 L60 38.5 L88 39.6 L66.2 57 L73.5 84.4 L50 69 L26.5 84 L33.8 57.3 L12 40 L40 38Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="d-star-f" viewBox="0 0 100 100"><path d="M50 12 L60 38.5 L88 39.6 L66.2 57 L73.5 84.4 L50 69 L26.5 84 L33.8 57.3 L12 40 L40 38Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="d-sparkle" viewBox="0 0 100 100"><path d="M50 8 Q54 46 92 50 Q54 54 50 92 Q46 54 8 50 Q46 46 50 8Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="d-sparkle-f" viewBox="0 0 100 100"><path d="M50 8 Q54 46 92 50 Q54 54 50 92 Q46 54 8 50 Q46 46 50 8Z" fill="currentColor"/></symbol>
+<symbol id="d-bow" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50 C40 28 12 22 10 38 C9 56 36 60 50 50 C64 60 91 56 90 38 C88 22 60 28 50 50Z"/><path d="M45 54 C40 68 36 80 30 92M55 54 C60 68 64 80 70 92"/><path d="M20 36 C28 34 36 38 42 46M80 36 C72 34 64 38 58 46" stroke-width="1.4"/></g></symbol>
+<symbol id="d-apple" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 86 C18 64 8 40 22 26 C34 15 47 22 50 33 C53 22 66 15 78 26 C92 40 82 64 50 86Z"/><path d="M52 84 C22 64 12 42 24 28" stroke-width="1.3" opacity=".7"/><path d="M26 40 Q30 33 37 31" stroke-width="1.6"/><path d="M24 50 L40 34M26 60 L50 38M34 68 L58 46M44 76 L66 54M56 78 L72 62" stroke-width="1.2" opacity=".75"/><path d="M50 22 C44 10 30 10 30 18 C31 26 44 26 50 22 C56 26 69 26 70 18 C70 10 56 10 50 22Z" stroke-width="1.8"/></g></symbol>
+<symbol id="d-heart-f" viewBox="0 0 100 100"><path d="M50 84 C20 64 10 42 24 28 C36 17 47 24 50 34 C53 24 64 17 76 28 C90 42 80 64 50 84Z" fill="currentColor" opacity=".9"/></symbol>
+<symbol id="d-plus" viewBox="0 0 100 100"><path d="M50 14V86M14 50H86" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="d-drop" viewBox="0 0 40 100"><path d="M20 6 C29 30 29 54 20 94 C11 54 11 30 20 6Z" fill="currentColor"/></symbol>
+<symbol id="d-cloud" viewBox="0 0 100 100"><path d="M22 72 C6 72 6 50 26 52 C26 32 54 28 62 46 C78 38 96 54 84 68 C84 73 80 72 76 72Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="d-plaid" viewBox="0 0 100 100"><rect x="8" y="20" width="84" height="60" fill="url(#plaid)" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="d-dots" viewBox="0 0 100 100"><rect x="8" y="14" width="84" height="72" fill="url(#dots)" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3"/></symbol>
+<symbol id="d-strip" viewBox="0 0 100 30"><rect x="2" y="4" width="96" height="22" fill="url(#plaid)" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="d-heart" viewBox="0 0 100 100"><path d="M50 84 C20 62 12 40 26 28 C38 18 48 26 50 34 C52 26 62 18 74 28 C88 40 80 62 50 84Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+<symbol id="d-wing" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 74 C8 44 34 18 84 14 C78 28 70 38 58 44 C68 44 76 42 82 38 C76 54 62 64 46 68 C54 68 60 68 66 66 C54 80 32 84 12 74Z"/><path d="M30 64 C44 54 58 42 70 30" stroke-width="2"/></g></symbol>
+</defs>
+</svg>
+
+<div class="bg" aria-hidden="true">
+<svg width="100%" height="100%">
+<defs><pattern id="wall" width="390" height="780" patternUnits="userSpaceOnUse">
+<g fill="currentColor" font-family="Caveat,'Noto Serif TC',cursive" font-size="21" font-weight="500">
+<text x="190" y="196">Like stardust</text><text x="190" y="220">glistening on fairy wings</text>
+<text x="30" y="470">Delicious and</text><text x="52" y="494">happy red heart.</text>
+<text x="168" y="738">little girl dreams</text><text x="190" y="762">are of magical things.</text>
+</g>
+<use href="#d-bow" x="288" y="22" width="70" height="70" transform="rotate(14 323 57)"/>
+<use href="#d-star" x="18" y="60" width="42" height="42" transform="rotate(-10 39 81)"/>
+<use href="#d-apple" x="110" y="96" width="74" height="74"/>
+<use href="#d-sparkle-f" x="244" y="120" width="14" height="14"/>
+<use href="#d-plaid" x="24" y="190" width="76" height="60" transform="rotate(-6 62 220)"/>
+<use href="#d-star-f" x="330" y="262" width="22" height="22"/>
+<use href="#d-bow" x="22" y="300" width="56" height="56" transform="rotate(-12 50 328)"/>
+<use href="#d-apple" x="236" y="290" width="92" height="92"/>
+<use href="#d-dots" x="30" y="398" width="70" height="56"/>
+<use href="#d-star" x="220" y="436" width="40" height="40" transform="rotate(14 240 456)"/>
+<use href="#d-bow" x="290" y="500" width="64" height="64" transform="rotate(10 322 532)"/>
+<use href="#d-cloud" x="40" y="560" width="74" height="74"/>
+<use href="#d-apple" x="150" y="570" width="60" height="60" transform="rotate(-8 180 600)"/>
+<use href="#d-heart-f" x="300" y="630" width="26" height="26"/>
+<use href="#d-plus" x="130" y="700" width="14" height="14"/>
+<use href="#d-star" x="40" y="690" width="36" height="36"/>
+</pattern></defs>
+<rect width="100%" height="100%" fill="url(#wall)"/>
+</svg>
+</div>
+
+<div id="root"></div>
+<button id="fab2" class="fab fab2" data-act="rate" aria-label="匯率換算">₩</button>
+<button id="fab" class="fab" data-act="fab" aria-label="記一筆花費"></button>
+<nav id="nav" class="tabbar" aria-label="主選單"></nav>
+<div id="sheet" class="sheet-wrap" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>(function(){
+'use strict';
+var KEY='little-wings-trip-v1';
+var WD=['日','一','二','三','四','五','六'];
+var WE=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+var IC={
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01"/>',
+  bed:'<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.6"/>',
+  bag:'<path d="M5 8h14l-1 12H6L5 8zM9 8V6.5a3 3 0 0 1 6 0V8"/>',
+  pen:'<path d="M7 4h10a1 1 0 0 1 1 1v15H6V5a1 1 0 0 1 1-1zM9 9h6M9 13h6M9 17h3"/>',
+  wallet:'<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3M4 7.5V17a2 2 0 0 0 2 2h13V8H6.5A2.5 2.5 0 0 1 4 7.5z"/><circle cx="15.5" cy="13.5" r="1.2"/>',
+  pin:'<path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>',
+  plane:'<path d="M21 15l-8-2.5V7a1.5 1.5 0 0 0-3-0v5.5L2 15v2l8-1.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-3.5l8 1.5z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  sliders:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/>'
+};
+function ico(n,s){s=s||20;return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>';}
+function use(id){return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#'+id+'"/></svg>';}
+var TC={spot:'#CF4455',food:'#C96F1D',move:'#9A7B4F',shop:'#B0509A',other:'#4F8079',stay:'#4F8A6E'};
+var TYPES=[{k:'spot',n:'景點'},{k:'food',n:'餐飲'},{k:'move',n:'交通'},{k:'shop',n:'購物'},{k:'other',n:'其他'}];
+var CATS=[{k:'機票',c:'#B8323F'},{k:'住宿',c:'#CF4455'},{k:'交通',c:'#DB6672'},{k:'餐飲',c:'#E58A94'},{k:'景點',c:'#EBA5AC'},{k:'購物',c:'#F2BFC4'},{k:'其他',c:'#C9A0A6'}];
+var CURS=['NT$','¥','$','€','₩','฿'];
+
+function $(s){return document.querySelector(s);}
+function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pd(s){var p=String(s).split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function md(s){var d=pd(s);return (d.getMonth()+1)+'/'+d.getDate();}
+function wd(s){return '週'+WD[pd(s).getDay()];}
+function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'');}
+
+var S;
+function fresh(){
+  var s={trip:{name:'我的旅程',start:'2026-12-01',end:'2026-12-05',currency:'NT$',budget:0,rate:40.7},members:[{id:'m1',name:'我'}],flights:[],events:[],stays:[],shops:[],memos:[],expenses:[],ui:{tab:'trip',day:0,detail:true,bsub:'exp'}};
+  S=s;var i=days().indexOf(iso(new Date()));if(i>=0)s.ui.day=i;return s;
+}
+function load(){
+  try{
+    var r=localStorage.getItem(KEY);
+    if(r){
+      var o=JSON.parse(r);var d=fresh();
+      ['members','flights','events','stays','shops','memos','expenses'].forEach(function(k){if(Array.isArray(o[k])&&(k!=='members'||o[k].length))d[k]=o[k];});
+      d.trip=Object.assign(d.trip,o.trip||{});d.ui=Object.assign(d.ui,o.ui||{});
+      if(['trip','stay','shop','memo','budget'].indexOf(d.ui.tab)<0)d.ui.tab='trip';
+      S=d;return d;
+    }
+  }catch(e){}
+  return fresh();
+}
+var DB=null,remote=false,RO=false,legacy=null,COLS=['flights','events','stays','shops','memos','expenses'];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(remote?{ui:S.ui}:S));}catch(e){toast('儲存空間不足，請刪掉一些照片');}}
+function clean(o){return JSON.parse(JSON.stringify(o));}
+function guard(p){return Promise.resolve(p).catch(function(e){toast(e&&e.code==='invalid_argument'?'你目前沒有編輯權限，請旅伴把你設成「編輯者」':'同步失敗，請稍後再試');});}
+function put(list,item){
+  if(!remote){save();return;}
+  if(list==='members')return putTrip();
+  var d=clean(item);if(JSON.stringify(d).length>240000){toast('照片太大，無法同步');return;}
+  return guard(DB.collection(list).doc(d.id).set(d));
+}
+function drop(list,id){if(!remote){save();return;}if(list==='members')return putTrip();return guard(DB.collection(list).doc(id).delete());}
+function putTrip(){if(!remote){save();return;}return guard(DB.doc('trip/main').set(clean(Object.assign({},S.trip,{members:S.members}))));}
+var toastT;
+function toast(m){var t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true;},2600);}
+
+function days(){
+  var t=S.trip;var a=validDate(t.start)?pd(t.start):pd('2026-12-01');var b=validDate(t.end)?pd(t.end):a;
+  var out=[],d=new Date(a),n=0;while(d<=b&&n<31){out.push(iso(d));d.setDate(d.getDate()+1);n++;}
+  return out.length?out:[iso(a)];
+}
+function curDate(){var ds=days();return ds[Math.min(S.ui.day,ds.length-1)];}
+function money(n){var v=Number(n)||0;return S.trip.currency+' '+v.toLocaleString(undefined,{maximumFractionDigits:2});}
+function mapUrl(a){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);}
+function addrLink(a){return a?'<a class="addr" href="'+esc(mapUrl(a))+'" target="_blank" rel="noopener">'+ico('pin',13)+'<span>'+esc(a)+'</span></a>':'';}
+function pinLink(q){return '<a class="pin" href="'+esc(mapUrl(q))+'" target="_blank" rel="noopener" aria-label="在地圖開啟">'+ico('pin',15)+'</a>';}
+function memName(id){var m=S.members.filter(function(x){return x.id===id;})[0];return m?m.name:'';}
+
+/* ---------- timeline ---------- */
+function flightDur(f){
+  if(f.dur)return f.dur;
+  if(!f.dep||!f.arr)return '';
+  var a=f.dep.split(':'),b=f.arr.split(':');var m=(+b[0]*60+ +b[1])-(+a[0]*60+ +a[1]);if(m<0)m+=1440;
+  return Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')+'m';
+}
+function subsOf(t){
+  return String(t||'').split('\n').map(function(x){return x.trim();}).filter(Boolean).map(function(x){
+    var i=x.search(/[｜|]/);return i<0?{t:x,n:''}:{t:x.slice(0,i).trim(),n:x.slice(i+1).trim()};
+  });
+}
+function entries(d){
+  var out=[],n=0;
+  S.stays.forEach(function(s){
+    if(s.checkout===d)out.push({k:'out',key:'00:01',n:n++,s:s});
+    if(s.checkin===d)out.push({k:'in',key:'98:00',n:n++,s:s});
+  });
+  S.flights.forEach(function(f){if(f.date===d)out.push({k:'fl',key:f.dep||'97:00',n:n++,f:f});});
+  S.events.forEach(function(e){if(e.date===d)out.push({k:'ev',key:e.time||'97:00',n:n++,e:e});});
+  out.sort(function(a,b){return a.key<b.key?-1:a.key>b.key?1:a.n-b.n;});
+  return out;
+}
+function flightRow(f){
+  var meta=[];
+  if(f.gate)meta.push('<span>登機門 <b>'+esc(f.gate)+'</b></span>');
+  if(f.seat)meta.push('<span>座位 <b>'+esc(f.seat)+'</b></span>');
+  if(f.note)meta.push('<span>'+esc(f.note)+'</span>');
+  var du=flightDur(f);
+  return '<div class="row" data-act="edit-flight" data-id="'+f.id+'"><div class="t g"></div><div class="rail"></div><div class="c"><div class="tk"><div class="tk-in">'+
+    '<div class="tk-l"><b>'+ico('plane',14)+esc(f.no||'航班')+'</b><span>'+esc(f.airline)+'</span></div>'+
+    '<div class="tk-r"><div><div class="tm">'+esc(f.dep||'--:--')+'</div><div class="ap">'+esc(f.fromCity||f.from)+'</div></div>'+
+    '<div class="mid">'+esc(du)+'<i></i></div>'+
+    '<div><div class="tm">'+esc(f.arr||'--:--')+'</div><div class="ap r">'+esc(f.toCity||f.to)+'</div></div></div></div></div>'+
+    (meta.length?'<div class="fmeta det">'+meta.join('')+'</div>':'')+'</div></div>';
+}
+function stayRow(x){
+  var s=x.s,isIn=x.k==='in';
+  return '<div class="row" data-act="edit-stay" data-id="'+s.id+'"><div class="t g">'+(isIn?'入住':'退房')+'</div><div class="rail"><i class="dot" style="background:'+TC.stay+';border-color:'+TC.stay+'"></i></div><div class="c"><div class="l1"><span class="tychip" style="background:'+TC.stay+'">'+(isIn?'入住':'退房')+'</span><h3>'+esc(s.name)+'</h3>'+pinLink(s.address||s.name)+'</div>'+(s.address?'<p class="ad det">'+esc(s.address)+'</p>':'')+'</div></div>';
+}
+function evRow(e){
+  if(e.type==='move'){
+    return '<div class="row" data-act="edit-event" data-id="'+e.id+'"><div class="t g">'+esc(e.title)+(e.dur?'<br>'+esc(e.dur):'')+'</div><div class="rail"></div><div class="c">'+(e.note?'<p class="sub det">'+esc(e.note)+'</p>':'')+'</div></div>';
+  }
+  var subs=subsOf(e.subsText),col=TC[e.type]||TC.other,tn=(TYPES.filter(function(t){return t.k===e.type;})[0]||TYPES[4]).n;
+  return '<div class="row" data-act="edit-event" data-id="'+e.id+'"><div class="t">'+(e.time?esc(e.time):'')+(e.endTime?'<small>–'+esc(e.endTime)+'</small>':'')+'</div>'+
+    '<div class="rail"><i class="dot" style="background:'+col+';border-color:'+col+'"></i></div><div class="c"><div class="l1"><span class="tychip" style="background:'+col+'">'+tn+'</span><h3>'+esc(e.title)+'</h3>'+(e.tag?'<span class="tagp">'+esc(e.tag)+'</span>':'')+pinLink(e.address||e.title)+'</div>'+
+    (e.note?'<p class="sub">'+esc(e.note)+'</p>':'')+(e.address?'<p class="ad det">'+esc(e.address)+'</p>':'')+
+    (subs.length?'<div class="subs det">'+subs.map(function(x){return '<div class="si"><div><b>'+esc(x.t)+'</b>'+(x.n?'<small>'+esc(x.n)+'</small>':'')+'</div>'+pinLink(x.t+' '+(e.address||''))+'</div>';}).join('')+'</div>':'')+
+    (e.photo?'<img class="ph det" src="'+e.photo+'" alt="">':'')+'</div></div>';
+}
+function routeUrl(d){
+  var pts=S.events.filter(function(e){return e.date===d&&e.type!=='move'&&(e.address||e.title);}).sort(function(a,b){return (a.time||'99').localeCompare(b.time||'99');}).map(function(e){return e.address||e.title;});
+  if(pts.length<2)return '';
+  var u='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(pts[0])+'&destination='+encodeURIComponent(pts[pts.length-1]);
+  if(pts.length>2)u+='&waypoints='+encodeURIComponent(pts.slice(1,-1).join('|'));
+  return u;
+}
+function empty(t,sub){return '<div class="empty"><p>'+t+'</p>'+(sub?'<span class="hand">'+sub+'</span>':'')+'</div>';}
+
+function pTrip(){
+  var d=curDate(),es=entries(d);
+  var n=es.filter(function(x){return x.k==='fl'||(x.k==='ev'&&x.e.type!=='move');}).length;
+  var spend=S.expenses.filter(function(e){return e.date===d;}).reduce(function(t,e){return t+(Number(e.amount)||0);},0);
+  var ru=routeUrl(d),dd=pd(d);
+  var head='<div class="dayhead"><div class="badge"><span class="wk">'+WE[dd.getDay()]+'</span><div class="bc bc1">'+(dd.getMonth()+1)+'</div><div class="bc bc2">'+String(dd.getDate()).padStart(2,'0')+'</div><span class="cntdot">'+n+'</span></div>'+
+    '<div class="dsum"><span class="sm">第 '+(S.ui.day+1)+' 天 · 今日花費 <b>'+esc(money(spend))+'</b></span>'+(ru?'<a class="linkbtn" href="'+esc(ru)+'" target="_blank" rel="noopener">'+ico('route',14)+' 地圖路線</a>':'')+'</div></div>';
+  var body=es.length?'<div class="panel">'+es.map(function(x){return x.k==='fl'?flightRow(x.f):x.k==='ev'?evRow(x.e):stayRow(x);}).join('')+'</div>':empty('今天還沒有行程','Delicious and happy red heart.');
+  return head+body+'<div class="addbar"><button class="add" data-act="add-event">'+ico('plus',16)+' 新增行程</button><button class="add s" data-act="add-flight">'+ico('plane',16)+' 航班</button><button class="add s" data-act="add-move">交通</button></div>';
+}
+
+/* ---------- other pages ---------- */
+function stayCard(s){
+  var n=(validDate(s.checkin)&&validDate(s.checkout))?Math.round((pd(s.checkout)-pd(s.checkin))/864e5):0;
+  var kv=[];if(s.booking)kv.push('<span>訂房編號 <b>'+esc(s.booking)+'</b></span>');if(s.price)kv.push('<span>總價 <b>'+esc(money(s.price))+'</b></span>');
+  return '<article class="card" data-act="edit-stay" data-id="'+s.id+'">'+(s.photo?'<img class="ph" src="'+s.photo+'" alt="">':'')+
+    '<div class="body"><h3>'+esc(s.name)+'</h3><div class="dates"><span><small>入住</small>'+(s.checkin?md(s.checkin):'--')+'</span><i></i><span><small>退房</small>'+(s.checkout?md(s.checkout):'--')+'</span>'+(n>0?'<em>'+n+' 晚</em>':'')+'</div>'+
+    addrLink(s.address)+(kv.length?'<div class="kv">'+kv.join('')+'</div>':'')+(s.note?'<p class="note">'+esc(s.note)+'</p>':'')+'</div></article>';
+}
+function pStay(){
+  var a=S.stays.slice().sort(function(x,y){return (x.checkin||'9').localeCompare(y.checkin||'9');});
+  return '<div class="sec-h"><h2>我的住宿</h2><span class="cnt">'+a.length+' 間</span></div>'+(a.length?a.map(stayCard).join(''):empty('還沒有住宿紀錄','little girl dreams are of magical things.'))+
+    '<button class="add" data-act="add-stay">'+ico('plus',16)+' 新增住宿</button>';
+}
+function shopItem(s){
+  return '<div class="shop'+(s.done?' done':'')+'"><button class="check" data-act="toggle-shop" data-id="'+s.id+'" aria-label="標記已購買">'+(s.done?ico('check',15):'')+'</button>'+
+    '<button class="shop-main" data-act="edit-shop" data-id="'+s.id+'"><h3>'+esc(s.name)+'</h3>'+(s.store?'<small>'+esc(s.store)+'</small>':'')+(s.note?'<small>'+esc(s.note)+'</small>':'')+(s.photo?'<img class="ph" src="'+s.photo+'" alt="">':'')+'</button>'+
+    (s.price?'<span class="price">'+esc(money(s.price))+'</span>':'')+'</div>';
+}
+function pShop(){
+  var a=S.shops.slice().sort(function(x,y){return (x.done?1:0)-(y.done?1:0)||(x.ts||0)-(y.ts||0);});
+  var done=a.filter(function(s){return s.done;}).length;
+  var left=a.filter(function(s){return !s.done;}).reduce(function(t,s){return t+(Number(s.price)||0);},0);
+  return '<div class="sec-h"><h2>購物清單</h2><span class="cnt">'+done+' / '+a.length+'</span></div>'+
+    (a.length?'<div class="sumline">還沒買的預估 <b>'+esc(money(left))+'</b></div>'+a.map(shopItem).join(''):empty('購物清單是空的','Like stardust on fairy wings.'))+
+    '<button class="add" data-act="add-shop">'+ico('plus',16)+' 新增項目</button>';
+}
+function pMemo(){
+  return '<div class="sec-h"><h2>備忘錄</h2><span class="cnt">'+S.memos.length+' 則</span></div>'+
+    (S.memos.length?S.memos.slice().sort(function(a,b){return (a.ts||0)-(b.ts||0);}).map(function(m){return '<button class="memo" data-act="edit-memo" data-id="'+m.id+'"><h3>'+esc(m.title)+'</h3>'+(m.body?'<p>'+esc(m.body)+'</p>':'')+'</button>';}).join(''):empty('還沒有備忘錄','Delicious and happy red heart.'))+
+    '<button class="add" data-act="add-memo">'+ico('plus',16)+' 新增備忘</button>';
+}
+
+/* split calc (equal split among selected members) */
+function calc(){
+  var paid={},share={};S.members.forEach(function(m){paid[m.id]=0;share[m.id]=0;});
+  var first=S.members[0].id;
+  S.expenses.forEach(function(e){
+    var a=Number(e.amount)||0,p=paid[e.payer]!=null?e.payer:first;paid[p]+=a;
+    var ids=(e.split||[]).filter(function(id){return share[id]!=null;});if(!ids.length)ids=S.members.map(function(m){return m.id;});
+    ids.forEach(function(id){share[id]+=a/ids.length;});
+  });
+  var net={},cr=[],db=[];
+  S.members.forEach(function(m){var v=paid[m.id]-share[m.id];net[m.id]=v;if(v>0.005)cr.push({id:m.id,v:v});else if(v<-0.005)db.push({id:m.id,v:-v});});
+  cr.sort(function(a,b){return b.v-a.v;});db.sort(function(a,b){return b.v-a.v;});
+  var tx=[],i=0,j=0;
+  while(i<cr.length&&j<db.length){var x=Math.min(cr[i].v,db[j].v);tx.push({from:db[j].id,to:cr[i].id,v:x});cr[i].v-=x;db[j].v-=x;if(cr[i].v<0.005)i++;if(db[j].v<0.005)j++;}
+  return {paid:paid,share:share,net:net,tx:tx};
+}
+function pBudget(){
+  var ex=S.expenses.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'');});
+  var spent=ex.reduce(function(t,e){return t+(Number(e.amount)||0);},0);
+  var b=Number(S.trip.budget)||0,left=b-spent,pct=b?Math.min(100,Math.round(spent/b*100)):0;
+  var top='<div class="bud"><div class="bud-top"><div><small>已花費</small><strong>'+esc(money(spent))+'</strong>'+(S.trip.currency==='NT$'?'<small>約 ₩'+Math.round(spent*(Number(S.trip.rate)||40.7)).toLocaleString()+'</small>':'')+'</div><div class="r"><small>'+(b?(left<0?'超支':'剩餘'):'總預算')+'</small><strong>'+(b?esc(money(Math.abs(left))):'未設定')+'</strong></div></div>'+
+    (b?'<div class="meter"><i style="width:'+pct+'%"></i></div><p class="mhint">總預算 '+esc(money(b))+' · 已用 '+pct+'%</p>':'')+
+    '<button class="ghostbtn" data-act="set-budget">'+(b?'調整預算':'設定總預算')+'</button> <button class="ghostbtn" data-act="rate" style="margin-left:8px">⇄ 匯率換算</button></div>';
+  var mem='<div class="mem">'+S.members.map(function(m){return '<button class="mchip" data-act="edit-mem" data-id="'+m.id+'">'+esc(m.name)+'</button>';}).join('')+'<button class="mchip add" data-act="add-mem">+ 旅伴</button></div>';
+  var seg='<div class="seg"><button data-act="bsub" data-s="exp" class="'+(S.ui.bsub==='exp'?'on':'')+'">花費紀錄</button><button data-act="bsub" data-s="split" class="'+(S.ui.bsub==='split'?'on':'')+'">分帳結算</button></div>';
+  var body;
+  if(S.ui.bsub==='split'){
+    var c=calc();
+    body='<div class="sec-h"><h2>每人收支</h2></div>'+S.members.map(function(m){
+      var v=c.net[m.id];return '<div class="bal"><h3>'+esc(m.name)+'</h3><small>已付 '+esc(money(c.paid[m.id]))+' · 應分攤 '+esc(money(c.share[m.id]))+'</small><b class="'+(v>=0?'pos':'neg')+'">'+(v>=0?'+':'−')+esc(money(Math.abs(v)).replace(S.trip.currency+' ',''))+'</b></div>';}).join('')+
+      '<div class="sec-h" style="margin-top:18px"><h2>轉帳建議</h2></div>'+
+      (c.tx.length?c.tx.map(function(t){return '<div class="pay"><span>'+esc(memName(t.from))+'</span>'+ico('arrow',16)+'<span>'+esc(memName(t.to))+'</span><b>'+esc(money(t.v))+'</b></div>';}).join(''):'<p class="okmsg">'+(ex.length?'大家都結清了':'記下第一筆花費後，這裡會算出誰付給誰')+'</p>');
+  }else{
+    var cats=CATS.map(function(c){return {k:c.k,c:c.c,v:ex.filter(function(e){return e.cat===c.k;}).reduce(function(t,e){return t+(Number(e.amount)||0);},0)};}).filter(function(c){return c.v>0;});
+    var catHtml=cats.length?'<div class="cats">'+cats.map(function(c){return '<div class="cat"><span>'+c.k+'</span><div class="bar"><i style="width:'+Math.max(4,Math.round(c.v/spent*100))+'%;background:'+c.c+'"></i></div><b>'+esc(money(c.v))+'</b></div>';}).join('')+'</div>':'';
+    var groups={},order=[];ex.forEach(function(e){var k=e.date||'';if(!groups[k]){groups[k]=[];order.push(k);}groups[k].push(e);});
+    body=catHtml+(ex.length?order.map(function(k){
+      var sum=groups[k].reduce(function(t,e){return t+(Number(e.amount)||0);},0);
+      return '<div class="gh"><span>'+(k?md(k)+' '+wd(k):'未填日期')+'</span><b>'+esc(money(sum))+'</b></div>'+groups[k].map(function(e){
+        var ids=(e.split||[]).filter(function(id){return memName(id);});var who=(!ids.length||ids.length===S.members.length)?'全員':ids.length+' 人';
+        return '<button class="exp" data-act="edit-exp" data-id="'+e.id+'"><h3>'+esc(e.title)+'</h3><small>'+esc(memName(e.payer)||memName(S.members[0].id))+' 付 · 分攤 '+who+' · '+esc(e.cat)+(e.amountKRW?' · ₩'+Number(e.amountKRW).toLocaleString():'')+'</small><b>'+esc(money(e.amount))+'</b></button>';}).join('');
+    }).join(''):empty('還沒有花費紀錄'));
+  }
+  return top+mem+seg+body+(S.ui.bsub==='exp'?'<button class="add" data-act="add-exp">'+ico('plus',16)+' 記一筆</button>':'');
+}
+
+function hero(){
+  var ds=days(),t=S.trip,tab=S.ui.tab;
+  var titles={trip:t.name||'我的旅程',stay:'住宿',shop:'購物清單',memo:'備忘錄',budget:'預算與分帳'};
+  var row='';
+  if(tab==='trip'){
+    row='<div class="drow"><div class="dtabs" id="dayrow">'+ds.map(function(d,i){return '<button class="dt'+(i===S.ui.day?' on':'')+'" data-act="day" data-i="'+i+'" aria-label="第'+(i+1)+'天 '+md(d)+'">'+md(d)+'</button>';}).join('')+'</div>'+
+      '<button class="tg" data-act="detail" aria-pressed="'+(S.ui.detail?'true':'false')+'">細節<span class="sw'+(S.ui.detail?' on':'')+'"></span></button></div>';
+  }
+  return '<header class="hero"><div class="hero-in shell gut">'+
+    '<button class="gear" data-act="settings" aria-label="旅程設定">'+ico('sliders',17)+'</button>'+
+    '<p class="tagline">Like stardust on fairy wings</p>'+
+    '<h1>'+esc(titles[tab])+'</h1>'+
+    '<svg class="sq" viewBox="0 0 120 10" aria-hidden="true"><path d="M2 6 Q12 1 22 6 T42 6 T62 6 T82 6 T102 6 T118 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'+
+    '<p class="range"><span class="hand">'+md(ds[0])+' – '+md(ds[ds.length-1])+'</span> · 共 '+ds.length+' 天</p>'+(RO?'<p class="rob">檢視模式・目前無法編輯</p>':'')+row+
+  '</div></header>';
+}
+function nav(){
+  var T=[['trip','cal','行程'],['stay','bed','住宿'],['shop','bag','購物'],['memo','pen','備忘錄'],['budget','wallet','預算']];
+  $('#nav').innerHTML='<div class="pillnav">'+T.map(function(t){var on=S.ui.tab===t[0];
+    return '<button class="tab'+(on?' on':'')+'" data-act="tab" data-tab="'+t[0]+'" aria-label="'+t[2]+'"'+(on?' aria-current="page"':'')+'>'+ico(t[1],22)+(on?'<span>'+t[2]+'</span>':'')+'</button>';}).join('')+'</div>';
+  $('#fab').hidden=S.ui.tab==='budget'||RO||S.loading;$('#fab2').hidden=S.loading;
+  $('#fab').textContent=S.trip.currency.replace('NT$','$');
+}
+function render(){
+  var ds=days();if(S.ui.day>=ds.length)S.ui.day=ds.length-1;if(S.ui.day<0)S.ui.day=0;
+  var pages={trip:pTrip,stay:pStay,shop:pShop,memo:pMemo,budget:pBudget};
+  $('#root').className=(S.ui.detail?'':'compact')+(RO?' ro':'');
+  $('#root').innerHTML=hero()+'<main class="page shell gut" id="page">'+(S.loading?'<p class="okmsg">同步中…</p>':pages[S.ui.tab]())+'</main>';
+  nav();
+  var row=$('#dayrow'),on=row&&row.querySelector('.on');
+  if(on)row.scrollLeft=on.offsetLeft-row.clientWidth/2+on.offsetWidth/2;
+}
+
+/* ---------- sheet / forms ---------- */
+function pickPhoto(file){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();fr.onerror=rej;
+    fr.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){
+      var M=640,r=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*r),h=Math.round(im.height*r);
+      var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);var q=.65,u=c.toDataURL('image/jpeg',q);while(u.length>150000&&q>.3){q-=.1;u=c.toDataURL('image/jpeg',q);}res(u);};im.src=fr.result;};
+    fr.readAsDataURL(file);
+  });
+}
+function closeSheet(){var s=$('#sheet');s.hidden=true;s.innerHTML='';document.body.style.overflow='';}
+function openSheet(cfg){
+  var photos={},armT;
+  var body=cfg.fields.map(function(f){
+    var v=cfg.v[f.k];if(v==null)v='';
+    if(f.t==='area')return '<label class="fld" data-k="'+f.k+'"><span>'+f.l+'</span><textarea id="f_'+f.k+'" rows="'+(f.rows||3)+'" placeholder="'+esc(f.ph||'')+'">'+esc(v)+'</textarea>'+(f.hint?'<div class="hint">'+f.hint+'</div>':'')+'</label>';
+    if(f.t==='pills')return '<div class="fld"><span>'+f.l+'</span><div class="pills" id="f_'+f.k+'">'+f.o.map(function(o){return '<button type="button" class="pill'+(o.k===v?' on':'')+'" data-pk="'+esc(o.k)+'">'+esc(o.n)+'</button>';}).join('')+'</div></div>';
+    if(f.t==='multi'){var arr=Array.isArray(v)?v:[];return '<div class="fld"><span>'+f.l+'</span><div class="pills" id="f_'+f.k+'" data-multi="1">'+f.o.map(function(o){return '<button type="button" class="pill'+(arr.indexOf(o.k)>=0?' on':'')+'" data-pk="'+esc(o.k)+'">'+esc(o.n)+'</button>';}).join('')+'</div></div>';}
+    if(f.t==='photo'){photos[f.k]=v;return '<div class="fld"><span>'+f.l+'</span><div class="photo" id="f_'+f.k+'"></div></div>';}
+    return '<label class="fld" data-k="'+f.k+'"><span>'+f.l+'</span><input id="f_'+f.k+'" type="'+(f.t||'text')+'"'+(f.t==='number'?' inputmode="decimal" step="any"':'')+' value="'+esc(v)+'" placeholder="'+esc(f.ph||'')+'"></label>';
+  }).join('');
+  var sh=$('#sheet');
+  sh.innerHTML='<div class="sheet-bd" data-close="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(cfg.title)+'"><div class="sheet-h"><h2>'+esc(cfg.title)+'</h2><button class="xbtn" data-close="1" aria-label="關閉">'+ico('x',18)+'</button></div><div class="sheet-b">'+body+'</div><div class="sheet-f">'+(cfg.onDelete?'<button class="btn del" type="button" id="sh_del">'+(cfg.delLabel||'刪除')+'</button>':'')+'<button class="btn" type="button" id="sh_save">儲存</button></div></div>';
+  sh.hidden=false;document.body.style.overflow='hidden';
+
+  function drawPhoto(k){
+    var box=$('#f_'+k);
+    box.innerHTML='<div class="pv">'+(photos[k]?'<img src="'+photos[k]+'" alt="">':'')+'</div><div class="prow"><label class="ghostbtn sm">'+(photos[k]?'更換照片':'加入照片')+'<input type="file" accept="image/*" hidden></label>'+(photos[k]?'<button type="button" class="ghostbtn sm" data-rm="1">移除</button>':'')+'</div>';
+    box.querySelector('input').addEventListener('change',function(ev){
+      var f=ev.target.files&&ev.target.files[0];if(!f)return;
+      pickPhoto(f).then(function(u){photos[k]=u;drawPhoto(k);}).catch(function(){toast('這張照片無法讀取');});
+    });
+    var rm=box.querySelector('[data-rm]');if(rm)rm.addEventListener('click',function(){photos[k]='';drawPhoto(k);});
+  }
+  Object.keys(photos).forEach(drawPhoto);
+
+  sh.onclick=function(e){
+    if(e.target.closest('[data-close]'))return closeSheet();
+    var p=e.target.closest('.pill');
+    if(p){
+      var box=p.parentNode;
+      if(box.hasAttribute('data-multi'))p.classList.toggle('on');
+      else{Array.prototype.forEach.call(box.children,function(c){c.classList.remove('on');});p.classList.add('on');}
+    }
+  };
+  $('#sh_save').onclick=function(){
+    var vals={},bad=false;
+    cfg.fields.forEach(function(f){
+      if(f.t==='photo')vals[f.k]=photos[f.k]||'';
+      else if(f.t==='pills'){var on=$('#f_'+f.k+' .pill.on');vals[f.k]=on?on.getAttribute('data-pk'):(f.o[0]&&f.o[0].k);}
+      else if(f.t==='multi'){vals[f.k]=Array.prototype.map.call(sh.querySelectorAll('#f_'+f.k+' .pill.on'),function(x){return x.getAttribute('data-pk');});if(!vals[f.k].length){bad=true;toast('至少選一位分攤成員');}}
+      else vals[f.k]=$('#f_'+f.k).value.trim();
+      var wrap=sh.querySelector('[data-k="'+f.k+'"]');if(wrap)wrap.classList.remove('bad');
+      if(cfg.req&&cfg.req.indexOf(f.k)>=0&&!vals[f.k]){bad=true;if(wrap)wrap.classList.add('bad');}
+    });
+    if(bad){var b=sh.querySelector('.bad input,.bad textarea');if(b){b.focus();toast('請填寫必填欄位');}return;}
+    cfg.onSave(vals);save();closeSheet();render();
+  };
+  var del=$('#sh_del');
+  if(del)del.onclick=function(){
+    if(cfg.guard){var g=cfg.guard();if(g){toast(g);return;}}
+    if(del.classList.contains('armed')){cfg.onDelete();save();closeSheet();render();return;}
+    del.classList.add('armed');del.textContent='再按一次確認';clearTimeout(armT);
+    armT=setTimeout(function(){del.classList.remove('armed');del.textContent=cfg.delLabel||'刪除';},3000);
+  };
+}
+function crud(list,id,o,presets){
+  var item=id?S[list].filter(function(x){return x.id===id;})[0]:null;
+  var fields=typeof o.fields==='function'?o.fields():o.fields;
+  openSheet({title:item?o.edit:o.add,fields:fields,req:o.req,v:(function(){var v=item?Object.assign({},item):Object.assign(o.def(),presets||{});if(o.toForm)o.toForm(v);return v;})(),
+    guard:item&&o.guard?function(){return o.guard(item);}:null,
+    onSave:function(v){if(o.fromForm)o.fromForm(v);if(item){Object.assign(item,v);put(list,item);}else{v.id=uid();v.ts=Date.now();S[list].push(v);put(list,v);}},
+    onDelete:item?function(){S[list]=S[list].filter(function(x){return x.id!==id;});drop(list,id);}:null});
+}
+function memOpts(){return S.members.map(function(m){return {k:m.id,n:m.name};});}
+var CFG={
+  flights:{add:'新增航班',edit:'編輯航班',req:[],def:function(){return {date:curDate()};},fields:[
+    {k:'date',l:'日期',t:'date'},{k:'airline',l:'航空公司'},{k:'no',l:'航班編號'},
+    {k:'fromCity',l:'出發機場（含航廈）',ph:'例：桃園機場 T2'},{k:'dep',l:'起飛時間',t:'time'},
+    {k:'toCity',l:'抵達機場（含航廈）',ph:'例：金海機場 I'},{k:'arr',l:'抵達時間',t:'time'},
+    {k:'dur',l:'飛行時間（可留空自動算）',ph:'例：2h35m'},
+    {k:'gate',l:'登機門'},{k:'seat',l:'座位'},{k:'note',l:'備註',t:'area'}]},
+  events:{add:'新增行程',edit:'編輯行程',req:['title'],def:function(){return {date:curDate(),type:'spot'};},fields:[
+    {k:'type',l:'類型',t:'pills',o:TYPES},{k:'date',l:'日期',t:'date'},{k:'time',l:'開始時間',t:'time'},{k:'endTime',l:'結束時間',t:'time'},
+    {k:'title',l:'名稱（必填，交通填方式如「地鐵」）'},{k:'dur',l:'交通時間（只有交通用）',ph:'例：1小時'},
+    {k:'address',l:'地址'},{k:'note',l:'備註',t:'area'},{k:'tag',l:'標籤',ph:'例：需預約'},
+    {k:'subsText',l:'細項（每行一個）',t:'area',rows:4,ph:'Puradak 炸雞｜黑蒜醬',hint:'用「｜」分開名稱與說明，例如餐廳或市場內的店家。'},
+    {k:'photo',l:'照片',t:'photo'}]},
+  stays:{add:'新增住宿',edit:'編輯住宿',req:['name'],def:function(){return {checkin:curDate()};},fields:[
+    {k:'name',l:'住宿名稱（必填）'},{k:'address',l:'地址'},{k:'checkin',l:'入住日期',t:'date'},{k:'checkout',l:'退房日期',t:'date'},
+    {k:'booking',l:'訂房編號'},{k:'price',l:'總價',t:'number'},{k:'note',l:'備註',t:'area'},{k:'photo',l:'照片',t:'photo'}]},
+  shops:{add:'新增購物項目',edit:'編輯購物項目',req:['name'],def:function(){return {};},fields:[
+    {k:'name',l:'想買的東西（必填）'},{k:'store',l:'店家或地點'},{k:'price',l:'預估價格',t:'number'},{k:'note',l:'備註',t:'area'},{k:'photo',l:'照片',t:'photo'}]},
+  memos:{add:'新增備忘',edit:'編輯備忘',req:['title'],def:function(){return {};},fields:[
+    {k:'title',l:'標題（必填）'},{k:'body',l:'內容',t:'area',rows:7}]},
+  members:{add:'新增旅伴',edit:'編輯旅伴',req:['name'],def:function(){return {};},fields:[{k:'name',l:'名字'}],
+    guard:function(m){
+      if(S.members.length<2)return '至少要保留一位旅伴';
+      if(S.expenses.some(function(e){return e.payer===m.id;}))return m.name+' 已有付款紀錄，無法刪除';
+      return null;}},
+  expenses:{add:'記一筆花費',edit:'編輯花費',req:['title','amount'],
+    def:function(){return {date:curDate(),cat:'餐飲',cur:'TWD',payer:S.members[0].id,split:S.members.map(function(m){return m.id;})};},
+    toForm:function(v){if(v.cur==='KRW'&&v.amountKRW!=null)v.amount=v.amountKRW;},
+    fromForm:function(v){var a=Number(v.amount)||0;if(v.cur==='KRW'){v.amountKRW=a;v.amount=Math.round(a/(Number(S.trip.rate)||40.7)*100)/100;}else{v.amountKRW=null;v.amount=a;}},
+    fields:function(){return [
+      {k:'cat',l:'分類',t:'pills',o:CATS.map(function(c){return {k:c.k,n:c.k};})},{k:'title',l:'項目（必填）'},{k:'cur',l:'幣別',t:'pills',o:[{k:'TWD',n:'台幣 NT$'},{k:'KRW',n:'韓元 ₩'}]},{k:'amount',l:'金額（必填）',t:'number'},{k:'date',l:'日期',t:'date'},
+      {k:'payer',l:'誰付的',t:'pills',o:memOpts()},{k:'split',l:'誰要分攤（平分）',t:'multi',o:memOpts()}];}}
+};
+function settings(){
+  openSheet({title:'旅程設定',req:['name'],delLabel:remote?'清除所有人的資料':'清除全部資料',v:{name:S.trip.name,start:S.trip.start,end:S.trip.end,currency:S.trip.currency,budget:S.trip.budget||''},
+    fields:[{k:'name',l:'旅程名稱'},{k:'start',l:'出發日期',t:'date'},{k:'end',l:'回程日期',t:'date'},{k:'currency',l:'幣別符號',t:'pills',o:CURS.map(function(c){return {k:c,n:c};})},{k:'budget',l:'總預算',t:'number'}],
+    onSave:function(v){
+      var st=validDate(v.start)?v.start:S.trip.start,en=validDate(v.end)?v.end:S.trip.end;
+      if(pd(en)<pd(st))en=st;
+      Object.assign(S.trip,{name:v.name,start:st,end:en,currency:v.currency,budget:Number(v.budget)||0});putTrip();
+    },
+    onDelete:function(){
+      if(!remote){fresh();return;}
+      var p=Promise.resolve();
+      COLS.forEach(function(c){S[c].slice().forEach(function(it){p=p.then(function(){return DB.collection(c).doc(it.id).delete();});});S[c]=[];});
+      p=p.then(function(){return DB.doc('trip/main').delete();});guard(p);
+      S.trip={name:'我的旅程',start:'2026-12-01',end:'2026-12-05',currency:'NT$',budget:0,rate:40.7};S.members=[{id:'m1',name:'我'}];
+    }
+  });
+}
+function openConverter(){
+  var sh=$('#sheet'),rate=Number(S.trip.rate)||40.7;
+  sh.innerHTML='<div class="sheet-bd" data-close="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="匯率換算"><div class="sheet-h"><h2>台幣 ⇄ 韓元</h2><button class="xbtn" data-close="1" aria-label="關閉">'+ico('x',18)+'</button></div><div class="sheet-b">'+
+    '<label class="fld"><span>台幣 TWD</span><input id="c_twd" type="number" inputmode="decimal" step="any" placeholder="輸入台幣"></label>'+
+    '<label class="fld"><span>韓元 KRW</span><input id="c_krw" type="number" inputmode="decimal" step="any" placeholder="輸入韓元"></label>'+
+    '<div class="cv-chips">'+[1000,5000,10000,50000,100000].map(function(n){return '<button type="button" class="pill" data-krw="'+n+'">₩'+n.toLocaleString()+'</button>';}).join('')+'</div>'+
+    '<label class="fld"><span>匯率：1 台幣 = ? 韓元</span><input id="c_rate" type="number" inputmode="decimal" step="any" value="'+rate+'"></label>'+
+    '<p class="cv-res" id="c_note">匯率是手動設定的，儲存後會同步給所有旅伴。實際請以銀行或刷卡匯率為準。預設值參考台灣銀行 2026/10/30 現金牌告買賣中間價，約 1 台幣 = 40.7 韓元。</p>'+
+  '</div><div class="sheet-f"><button class="btn" type="button" id="c_save">'+(RO?'關閉':'儲存匯率')+'</button></div></div>';
+  sh.hidden=false;document.body.style.overflow='hidden';
+  var tw=$('#c_twd'),kr=$('#c_krw'),rt=$('#c_rate');
+  function r(){var v=Number(rt.value);return v>0?v:rate;}
+  tw.oninput=function(){kr.value=tw.value===''?'':String(Math.round(Number(tw.value)*r()));};
+  kr.oninput=function(){tw.value=kr.value===''?'':String(Math.round(Number(kr.value)/r()*100)/100);};
+  rt.oninput=function(){if(tw.value!=='')tw.oninput();else if(kr.value!=='')kr.oninput();};
+  sh.onclick=function(e){
+    if(e.target.closest('[data-close]'))return closeSheet();
+    var c=e.target.closest('[data-krw]');if(c){kr.value=c.getAttribute('data-krw');kr.oninput();}
+  };
+  $('#c_save').onclick=function(){
+    if(!RO){var v=Number(rt.value);if(v>0){S.trip.rate=v;putTrip();save();toast('匯率已儲存');}else{toast('請輸入正確的匯率');return;}}
+    closeSheet();render();
+  };
+  tw.focus();
+}
+function budgetSheet(){
+  openSheet({title:'總預算',v:{budget:S.trip.budget||''},fields:[{k:'budget',l:'旅遊總預算（'+S.trip.currency+'）',t:'number'}],onSave:function(v){S.trip.budget=Number(v.budget)||0;putTrip();}});
+}
+
+/* ---------- events ---------- */
+var A={
+  tab:function(el){S.ui.tab=el.dataset.tab;save();render();window.scrollTo(0,0);},
+  day:function(el){S.ui.day=+el.dataset.i;save();render();},
+  detail:function(){S.ui.detail=!S.ui.detail;save();render();},
+  bsub:function(el){S.ui.bsub=el.dataset.s;save();render();},
+  settings:settings,rate:openConverter,'set-budget':budgetSheet,
+  fab:function(){crud('expenses',null,CFG.expenses);},
+  'add-flight':function(){crud('flights',null,CFG.flights);},'edit-flight':function(el){crud('flights',el.dataset.id,CFG.flights);},
+  'add-event':function(){crud('events',null,CFG.events);},'add-move':function(){crud('events',null,CFG.events,{type:'move'});},'edit-event':function(el){crud('events',el.dataset.id,CFG.events);},
+  'add-stay':function(){crud('stays',null,CFG.stays);},'edit-stay':function(el){crud('stays',el.dataset.id,CFG.stays);},
+  'add-shop':function(){crud('shops',null,CFG.shops);},'edit-shop':function(el){crud('shops',el.dataset.id,CFG.shops);},
+  'toggle-shop':function(el){var s=S.shops.filter(function(x){return x.id===el.dataset.id;})[0];if(s){s.done=!s.done;put('shops',s);save();render();}},
+  'add-memo':function(){crud('memos',null,CFG.memos);},'edit-memo':function(el){crud('memos',el.dataset.id,CFG.memos);},
+  'add-exp':function(){crud('expenses',null,CFG.expenses);},'edit-exp':function(el){crud('expenses',el.dataset.id,CFG.expenses);},
+  'add-mem':function(){crud('members',null,CFG.members);},'edit-mem':function(el){crud('members',el.dataset.id,CFG.members);}
+};
+document.addEventListener('click',function(e){
+  if(e.target.closest('a'))return;
+  if(!$('#sheet').hidden)return;
+  var el=e.target.closest('[data-act]');
+  if(el&&A[el.dataset.act]){
+    if(RO&&/^(add|edit)-|^(toggle-shop|set-budget|fab|settings)$/.test(el.dataset.act)){toast('目前是檢視模式，無法編輯');return;}
+    A[el.dataset.act](el);
+  }
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet();});
+var tx0=0,ty0=0,swipe=true;
+document.addEventListener('touchstart',function(e){var t=e.touches[0];tx0=t.clientX;ty0=t.clientY;swipe=!e.target.closest('.dtabs')&&$('#sheet').hidden;},{passive:true});
+document.addEventListener('touchend',function(e){
+  if(!swipe||S.ui.tab!=='trip')return;
+  var t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2){
+    var n=S.ui.day+(dx<0?1:-1);
+    if(n>=0&&n<days().length){S.ui.day=n;save();render();window.scrollTo(0,0);}
+  }
+},{passive:true});
+
+var raf=0,slow=0,got={},nGot=0;
+function sched(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;render();});}
+function hasLegacy(){return COLS.some(function(c){return legacy[c].length;});}
+function migrate(){
+  if(!hasLegacy()&&legacy.trip.name==='我的旅程'&&!legacy.trip.budget)return;
+  S.trip=legacy.trip;S.members=legacy.members;putTrip();
+  COLS.forEach(function(c){legacy[c].forEach(function(it){if(!it.id)it.id=uid();S[c].push(it);put(c,it);});});
+}
+function ready(k){if(!got[k]){got[k]=1;nGot++;}if(nGot>=7&&S.loading){S.loading=false;clearTimeout(slow);}sched();}
+function subscribe(){
+  var err=function(){S.loading=false;sched();toast('無法連線到共用資料');};
+  slow=setTimeout(function(){if(S.loading){S.loading=false;sched();toast('連線較慢，目前內容可能不是最新');}},10000);
+  DB.doc('trip/main').onSnapshot(function(snap){
+    if(snap.exists){var d=snap.data();S.trip=Object.assign({},S.trip,{name:d.name,start:d.start,end:d.end,currency:d.currency,budget:d.budget,rate:d.rate||S.trip.rate});if(Array.isArray(d.members)&&d.members.length)S.members=d.members;S.tripSeen=true;}
+    else if(!S.tripSeen&&!snap.metadata.fromCache){S.tripSeen=true;if(!RO)migrate();}
+    ready('trip');
+  },err);
+  COLS.forEach(function(c){DB.collection(c).onSnapshot(function(snap){S[c]=snap.docs.map(function(x){return x.data();});ready(c);},err);});
+}
+function connect(){
+  if(!(window.claude&&typeof window.claude.use==='function')){S.loading=false;render();return;}
+  Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){
+    DB=r[0];var U=r[1];
+    if(!DB){S.loading=false;render();return;}
+    var raw=null;
+    legacy={trip:S.trip,members:S.members};COLS.forEach(function(c){legacy[c]=S[c];});
+    try{raw=localStorage.getItem(KEY);if(raw&&hasLegacy()&&!localStorage.getItem(KEY+'-legacy'))localStorage.setItem(KEY+'-legacy',raw);}catch(e){}
+    remote=true;COLS.forEach(function(c){S[c]=[];});
+    if(U&&U.can)U.can('data.write').then(function(v){if(v===false){RO=true;sched();}});
+    subscribe();
+  }).catch(function(){S.loading=false;render();});
+}
+S=load();
+S.loading=true;
+render();
+connect();
+})();
+</script>
+
+</body></html>
